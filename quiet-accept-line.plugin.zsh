@@ -189,3 +189,53 @@ function history-ignore-accept-line () {
 }
 zle -N history-ignore-accept-line
 bindkey "${ZLE_QAL_HISTORY_IGNORE_KEY:-^X^ }" history-ignore-accept-line # Ctrl+X Ctrl+Space
+
+# Parse a final run of one to three colons. The caller dispatches the widget.
+function qal-parse-trailing-marker () {
+    ZLE_QAL_TRAILING_ACTION="accept-line"
+
+    local trimmed="$BUFFER"
+    while [[ "$trimmed" == *[[:space:]] ]]; do
+        trimmed="${trimmed%?}"
+    done
+    local trailing_marker="${trimmed##*[^:]}"
+    [[ "$trailing_marker" =~ '^:{1,3}$' ]] || return 1
+    (( ${#trimmed} > ${#trailing_marker} )) || return 1
+
+    local prefix="${trimmed[1,$(( ${#trimmed} - ${#trailing_marker} ))]}"
+    while [[ "$prefix" == *[[:space:]] ]]; do
+        prefix="${prefix%?}"
+    done
+    [[ "$prefix" == *[![:space:]]* ]] || return 1
+
+    case "$trailing_marker" in
+        :)
+            BUFFER=" $prefix"
+            ;;
+        ::)
+            BUFFER="$prefix"
+            ZLE_QAL_TRAILING_ACTION="quiet-accept-line"
+            ;;
+        :::)
+            BUFFER="$prefix"
+            ZLE_QAL_TRAILING_ACTION="silent-accept-line"
+            ;;
+    esac
+    return 0
+}
+
+function qal-trailing-enter () {
+    if qal-parse-trailing-marker && [[ "$ZLE_QAL_TRAILING_ACTION" != "accept-line" ]]
+    then
+        zle "$ZLE_QAL_TRAILING_ACTION"
+        return
+    fi
+    zle "$ZLE_QAL_ORIGINAL_ENTER_WIDGET"
+}
+zle -N qal-trailing-enter
+
+ZLE_QAL_CURRENT_ENTER_WIDGET="${$(bindkey -M main '^M')##* }"
+if [[ "$ZLE_QAL_CURRENT_ENTER_WIDGET" != "qal-trailing-enter" ]]; then
+    ZLE_QAL_ORIGINAL_ENTER_WIDGET="$ZLE_QAL_CURRENT_ENTER_WIDGET"
+fi
+bindkey -M main '^M' qal-trailing-enter

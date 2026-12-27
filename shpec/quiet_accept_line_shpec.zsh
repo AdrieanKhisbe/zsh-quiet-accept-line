@@ -173,3 +173,52 @@ describe "Last Quiet Accept line"
         reset_stub_zle
     end
 end
+
+describe "Trailing marker handling"
+    it "preserves the original Enter widget when sourced repeatedly"
+        function qal-test-enter () { zle accept-line }
+        zle -N qal-test-enter
+        bindkey -M main '^M' qal-test-enter
+        source ./quiet-accept-line.plugin.zsh
+        assert equal "$ZLE_QAL_ORIGINAL_ENTER_WIDGET" "qal-test-enter"
+        source ./quiet-accept-line.plugin.zsh
+        assert equal "$ZLE_QAL_ORIGINAL_ENTER_WIDGET" "qal-test-enter"
+        assert equal "$ZLE_QAL_CURRENT_ENTER_WIDGET" "qal-trailing-enter"
+    end
+    it "rewrites a final colon marker for history"
+        BUFFER="echo hello :"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" " echo hello"
+        assert equal "$ZLE_QAL_TRAILING_ACTION" "accept-line"
+    end
+    it "treats a terminal colon run as a marker when attached"
+        BUFFER="echo hello:"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" " echo hello"
+        assert equal "$ZLE_QAL_TRAILING_ACTION" "accept-line"
+    end
+    it "selects the quiet and silent widgets"
+        BUFFER="echo hello ::"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" "echo hello"
+        assert equal "$ZLE_QAL_TRAILING_ACTION" "quiet-accept-line"
+        BUFFER="echo hello :::"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" "echo hello"
+        assert equal "$ZLE_QAL_TRAILING_ACTION" "silent-accept-line"
+    end
+    it "trims trailing whitespace and preserves longer colon runs"
+        BUFFER=$'echo hello : \t'
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" " echo hello"
+        BUFFER="echo hello :::: "
+        local original="$BUFFER"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" "$original"
+    end
+    it "keeps an empty colon command unchanged"
+        BUFFER=":"
+        qal-parse-trailing-marker
+        assert equal "$BUFFER" ":"
+    end
+end

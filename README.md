@@ -34,6 +34,8 @@ This plugins define several `zle` widgets to run commands from the shell as vari
 - `history-ignore-accept-line`: run the current typed command prefixing it with a space so it's not stored in history
   - bound to <kbd>C-x C-SPC</kbd> (overridable with `ZLE_QAL_HISTORY_IGNORE_KEY`)
 
+Regular Enter trims trailing whitespace and checks for a final run of one to three colons. `:` removes that run and the whitespace before it, prefixes the remaining command with a space, and accepts it normally; Zsh's `HIST_IGNORE_SPACE` option controls whether it is omitted from history. `::` runs the remaining command with `quiet-accept-line`, and `:::` runs it with `silent-accept-line`. The check uses only the buffer ending, so attached or escaped final colons and redirect targets are treated as markers too. Runs of four or more colons pass through unchanged.
+
 
 Optionaly status code of the quietly runned command can be display.
 To do so, set `ZLE_QAL_STATUS_DISPLAY` to `true`, `on` or `yes`.
