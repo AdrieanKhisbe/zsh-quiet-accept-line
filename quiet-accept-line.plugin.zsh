@@ -87,7 +87,7 @@ function pager-accept-line () {
     if [[ "$1" == "-h" || "$1" == "--help" ]]; then
         echo "$(tput bold)pager-accept-line$(tput sgr0)"
         echo "Run the current typed command forwarding output in pager, preserve(restore) existing prompt"
-        echo "\nThis is bound to $(tput bold)$(tput dim)${ZLE_QAL_PAGER_KEY:-^X^\C-M}$(tput sgr0) and $(tput bold)$(tput dim)${ZLE_QAL_PAGER_KEY2:-\\\e^\C-M}$(tput sgr0)"
+        echo "\nThis is bound to $(tput bold)$(tput dim)${ZLE_QAL_PAGER_KEY:-^X^\C-M}$(tput sgr0)"
         echo "$(tput dim)ZLE_QAL_PAGER$(tput sgr0) control the pager to be used (currently: ${ZLE_QAL_PAGER:-$PAGER})"
         return 0
     fi
@@ -110,7 +110,6 @@ function pager-accept-line () {
 }
 zle -N pager-accept-line
 bindkey "${ZLE_QAL_PAGER_KEY:-^X^\C-M}" pager-accept-line
-bindkey "${ZLE_QAL_PAGER_KEY2:-\e^\C-M}" pager-accept-line
 
 function compact-accept-line () {
     if [[ "$1" == "-h" || "$1" == "--help" ]]; then

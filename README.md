@@ -19,7 +19,7 @@ This plugins define several `zle` widgets to run commands from the shell as vari
   - bound to <kbd>C-x RET</kbd>/<kbd>C-x C-m</kbd>, **<kbd>ESC ENTER</kbd>**, (this is <kbd>Alt enter</kbd> on macos). Configurable with `ZLE_QAL_QUIET_KEY`
   - output can be piped to a custom program/function with `ZLE_QAL_COMMAND`
 - `pager-accept-line`: Run the current typed command forwarding output in pager, preserve(restore) existing prompt
-  - bound to both <kbd>C-x C-RET</kbd>/<kbd>C-x C-m</kbd>, <kbd>ESC CTRL-ENTER</kbd> **AND** <kbd>A-C-m</kbd>, <kbd> CTRL-ALT-ENTER</kbd> (overridable with `ZLE_QAL_PAGER_KEY` and `ZLE_QAL_PAGER_KEY2`)
+  - bound to <kbd>C-x C-m</kbd> (overridable with `ZLE_QAL_PAGER_KEY`)
   - pager configurable with `ZLE_QAL_PAGER`, default to less
 
 - `compact-accept-line`: run the current typed command persisting a more compact prompt
@@ -56,8 +56,7 @@ Keys can be configured based on the following variables and relatable defaults:
 - `ZLE_QAL_QUIET_KEY` (default `^X^M`, <kbd>Ctrl-X</kbd> <kbd>Ctrl-M</kbd>)
 - `ZLE_QAL_SILENT_KEY` (default `^X^J`, <kbd>Ctrl-X</kbd> <kbd>Ctrl-J</kbd>)
 - `ZLE_QAL_COMPACT_KEY` (default `^N`, <kbd>Ctrl-N</kbd>)
-- `ZLE_QAL_PAGER_KEY` (default `^X^\C-M`, <kbd>Ctrl-X</kbd> <kbd>ESC</kbd> <kbd>Ctrl-M</kbd>)
-- `ZLE_QAL_PAGER_KEY2` (default `\e^\C-M`, <kbd>ESC</kbd> <kbd>Ctrl-M</kbd>)
+- `ZLE_QAL_PAGER_KEY` (default `^X^\C-M`, <kbd>Ctrl-X</kbd> <kbd>Ctrl-M</kbd>)
 - `ZLE_QAL_LAST_KEY` (default `^X^K`, <kbd>Ctrl-X</kbd> <kbd>Ctrl-K</kbd>)
 - `ZLE_QAL_HISTORY_IGNORE_KEY` (default `^X^ `, <kbd>Ctrl-X</kbd> <kbd>Ctrl-Space</kbd>)
 

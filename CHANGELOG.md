@@ -5,8 +5,8 @@ All notable changes to *Zsh Quiet-Accept-Line* will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 
-## [Unreleased][unreleased]
-*Nothing So Far*
+## [Unreleased]
+- Remove the second pager shortcut and its `ZLE_QAL_PAGER_KEY2` configuration. The apparent different bindings `\e^\C-M` and `^[^M` both resolve to `Esc Enter`, causing a collision with `quiet-accept-line` when configured with `^[^M`.
 
 
 ## [0.4.0] - 2025-10-30
